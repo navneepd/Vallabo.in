@@ -221,19 +221,19 @@ const Cup2DFallback: React.FC<Cup2DFallbackProps> = ({
               backgroundColor: scoop.flavour.color,
               zIndex: idx + 1,
             }}
-            className={`relative -mt-3.5 sm:-mt-4 h-11 w-16 sm:h-12 sm:w-20 rounded-t-full rounded-b-lg border-2 border-royal dark:border-[#FAF6EE]/90 ${
+            className={`relative -mt-4 sm:-mt-5 h-14 w-24 sm:h-16 sm:w-28 md:h-[72px] md:w-32 rounded-t-full rounded-b-lg border-2 border-royal dark:border-[#FAF6EE]/90 ${
               prefersReducedMotion ? '' : 'animate-scoop-drop'
             }`}
           >
-            <span className="absolute left-2.5 top-2 h-2 w-4 rounded-full bg-white/40" />
+            <span className="absolute left-3 top-2.5 h-2.5 w-5 rounded-full bg-white/40" />
             {scoop.flavour.scoopVisual.fleckType !== 'none' && (
               <>
                 <span
-                  className="absolute right-3 top-3 h-1.5 w-1.5 rounded-full opacity-80"
+                  className="absolute right-4 top-3.5 h-2 w-2 rounded-full opacity-80"
                   style={{ backgroundColor: scoop.flavour.scoopVisual.fleckColor }}
                 />
                 <span
-                  className="absolute left-5 bottom-2.5 h-1.5 w-1.5 rounded-full opacity-80"
+                  className="absolute left-6 bottom-3 h-2 w-2 rounded-full opacity-80"
                   style={{
                     backgroundColor:
                       scoop.flavour.scoopVisual.fleckColor2 ||
@@ -248,12 +248,12 @@ const Cup2DFallback: React.FC<Cup2DFallbackProps> = ({
 
       {/* Vallabo Paper Cup */}
       <div className="relative z-20 flex flex-col items-center">
-        <div className="h-3 w-24 sm:w-28 rounded-lg border-2 border-royal bg-[#FAF6EE] dark:border-[#FAF6EE] dark:bg-[#141E38]" />
-        <div className="-mt-1 flex h-16 sm:h-20 w-20 sm:w-24 flex-col items-center justify-center rounded-b-2xl border-2 border-t-0 border-royal bg-[#1738B8] text-[#FAF6EE] dark:border-[#FAF6EE]">
-          <span className="font-display text-xs sm:text-sm font-bold tracking-wide">
+        <div className="h-4 w-32 sm:w-36 md:w-40 rounded-lg border-2 border-royal bg-[#FAF6EE] dark:border-[#FAF6EE] dark:bg-[#141E38]" />
+        <div className="-mt-1 flex h-24 w-28 sm:h-28 sm:w-32 md:h-32 md:w-36 flex-col items-center justify-center rounded-b-2xl border-2 border-t-0 border-royal bg-[#1738B8] text-[#FAF6EE] dark:border-[#FAF6EE]">
+          <span className="font-display text-sm sm:text-base font-bold tracking-wide">
             VALLABO
           </span>
-          <span className="text-[9px] sm:text-[10px] uppercase tracking-widest opacity-85">
+          <span className="text-[10px] sm:text-xs uppercase tracking-widest opacity-85">
             Guwahati
           </span>
         </div>
@@ -483,7 +483,7 @@ export const CupBuilder: React.FC<CupBuilderProps> = ({
               </div>
 
               {/* Curved Flavour Wheel + Central 3D/2D Cup Stage */}
-              <div className="relative mx-auto w-full max-w-xl h-[184px] sm:h-[290px] md:h-[330px] rounded-2xl border border-[#1738B8]/15 bg-[#FAF6EE] dark:border-royal-200/15 dark:bg-[#0C1326] select-none overflow-hidden">
+              <div className="relative mx-auto w-full max-w-xl h-[320px] sm:h-[400px] md:h-[440px] rounded-2xl border border-[#1738B8]/15 bg-[#FAF6EE] dark:border-royal-200/15 dark:bg-[#0C1326] select-none overflow-hidden">
                 {/* Decorative curved track behind the flavour buttons */}
                 <svg
                   viewBox="0 0 100 100"
@@ -563,7 +563,7 @@ export const CupBuilder: React.FC<CupBuilderProps> = ({
                 </div>
 
                 {/* Central Cup Stage (3D lazy-loaded with 2D fallback) */}
-                <div className="absolute inset-x-10 sm:inset-x-16 bottom-0 top-10 sm:top-12 z-10">
+                <div className="absolute inset-x-6 sm:inset-x-12 bottom-0 top-14 sm:top-12 z-10">
                   {show3D ? (
                     <SceneErrorBoundary
                       onError={() => {
@@ -757,8 +757,8 @@ export const CupBuilder: React.FC<CupBuilderProps> = ({
             </div>
           </div>
 
-          {/* Sticky Bottom Action Bar */}
-          <div className="sticky bottom-0 z-30 rounded-b-2xl border-t border-[#1738B8]/20 bg-white px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-3 dark:border-royal-200/20 dark:bg-[#0C1326]">
+          {/* Bottom Action Bar (sticky on tall viewports >=720px, static on short screens) */}
+          <div className="[@media(min-height:720px)]:sticky [@media(min-height:720px)]:bottom-0 z-30 rounded-b-2xl border-t border-[#1738B8]/20 bg-white px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-3 dark:border-royal-200/20 dark:bg-[#0C1326]">
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-3">

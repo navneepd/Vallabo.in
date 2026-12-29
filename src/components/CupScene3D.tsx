@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Flavour, ScoopFleckType } from '../data/vallabo';
@@ -456,21 +456,38 @@ const CupAssembly: React.FC<CupAssemblyProps> = ({
   );
 };
 
+/**
+ * Re-asserts `touch-action: pan-y` on the WebGL canvas after OrbitControls mounts
+ * so vertical page swipes over the 3D cup still scroll the page on mobile.
+ */
+const TouchActionGuard: React.FC = () => {
+  const { gl } = useThree();
+
+  useEffect(() => {
+    gl.domElement.style.touchAction = 'pan-y';
+  }, [gl]);
+
+  return null;
+};
+
 export const CupScene3D: React.FC<CupScene3DProps> = ({
   scoops,
   prefersReducedMotion,
 }) => {
   return (
     <div
-      className="h-full w-full"
+      className="h-full w-full [&_canvas]:!touch-pan-y"
       style={{ touchAction: 'pan-y' }}
       aria-label="Interactive 3D ice cream cup — drag to rotate"
     >
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [0, 0.45, 5.2], fov: 40 }}
+        camera={{ position: [0, 0.28, 4.85], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        onCreated={({ gl }) => {
+          gl.domElement.style.touchAction = 'pan-y';
+        }}
       >
         <ambientLight intensity={0.68} />
         <hemisphereLight args={['#FFFDF9', '#D6E0FF', 0.55]} />
@@ -501,13 +518,14 @@ export const CupScene3D: React.FC<CupScene3DProps> = ({
         />
 
         <OrbitControls
-          target={[0, 0.05, 0]}
+          target={[0, 0.02, 0]}
           enableZoom={false}
           enablePan={false}
           minPolarAngle={Math.PI * 0.25}
           maxPolarAngle={Math.PI * 0.58}
           rotateSpeed={0.75}
         />
+        <TouchActionGuard />
       </Canvas>
     </div>
   );
